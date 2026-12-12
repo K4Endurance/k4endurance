@@ -95,6 +95,8 @@ ul{
 
     --container:1280px;
 
+    --gutter:clamp(1.5rem,5vw,4rem); /* Seitenabstand links/rechts */
+
     --section-padding:clamp(5rem,10vw,8rem);
 
     --gap-xs:.75rem;
@@ -165,7 +167,7 @@ section{
 
 .container{
 
-    width:min(100% - var(--gap-lg),var(--container));
+    width:min(100% - 2 * var(--gutter),var(--container));
 
     margin-inline:auto;
 
@@ -522,7 +524,15 @@ p{
 
 .card-muted{
 
-    opacity:.72;
+    background:transparent;
+
+    box-shadow:none;
+
+}
+
+.card-muted h3{
+
+    color:var(--color-text-light);
 
 }
 
@@ -1158,7 +1168,7 @@ p{
 
 .footer-links h4{
 
-    color:rgba(255,255,255,.45);
+    color:rgba(255,255,255,.6);
 
     text-transform:uppercase;
 
@@ -1254,7 +1264,7 @@ p{
 }
 
 .post-image{
-    width:min(100% - var(--gap-lg),var(--container));
+    width:min(100% - 2 * var(--gutter),var(--container));
     margin:0 auto;
     border-radius:var(--radius-lg);
     overflow:hidden;
@@ -1404,4 +1414,78 @@ p{
         padding-inline:1.2rem;
     }
 
+}
+
+
+/* ==========================================================================
+   FEINSCHLIFF (Dez 2026)
+   ========================================================================== */
+
+/* Mehr Luft zwischen Abschnittsüberschrift und Inhalt */
+.stack>.grid,
+.stack>.steps{
+    margin-top:var(--gap-xl);
+}
+
+/* Angenehme Lesebreite für Einleitungstexte */
+header.stack>p{
+    max-width:62ch;
+}
+
+/* Footer auf dunklem Grund */
+.site-footer h3{
+    color:white;
+}
+
+.site-footer p{
+    color:rgba(255,255,255,.7);
+}
+
+/* Sichtbarer Fokus für Tastaturnutzung */
+:focus-visible{
+    outline:3px solid var(--color-secondary);
+    outline-offset:3px;
+    border-radius:4px;
+}
+
+.section-dark :focus-visible,
+.site-footer :focus-visible{
+    outline-color:white;
+}
+
+/* Weniger Bewegung, wenn im System gewünscht */
+@media (prefers-reduced-motion:reduce){
+    html{
+        scroll-behavior:auto;
+    }
+    .reveal{
+        opacity:1;
+        transform:none;
+    }
+    *,
+    *::before,
+    *::after{
+        transition-duration:.01ms !important;
+        animation-duration:.01ms !important;
+    }
+}
+
+
+/* Mobiler Header: Kontakt-Button rechts neben dem Menü-Icon statt mittig */
+@media (max-width:899px){
+    .navbar{
+        gap:.75rem;
+    }
+    .navbar .cluster{
+        margin-left:auto;
+    }
+    .navbar .button{
+        padding:.6rem 1.1rem;
+        font-size:var(--fs-xs);
+    }
+    .nav-toggle{
+        width:2.75rem;
+        height:2.75rem;
+        padding:.65rem;
+    }
 }
